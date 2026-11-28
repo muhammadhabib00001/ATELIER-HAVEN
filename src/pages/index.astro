@@ -197,19 +197,19 @@ const authors = siteData.authors;
     </div>
   </section>
 
-  <!-- 3. Featured Editorial Masterclasses Grid -->
+  <!-- 3. Featured Editorial Articles Grid -->
   <section class="editorial-grid-section">
     <div class="container">
       <div class="section-title-bar">
         <div class="title-bar-left">
-          <span class="section-eyebrow">Curated Masterclasses</span>
-          <h2 class="section-heading">Featured In-Depth Interior Guides</h2>
+          <span class="section-eyebrow">Curated Interior Guides</span>
+          <h2 class="section-heading">Featured Practical Styling Guides</h2>
         </div>
         <a href="/category/bedroom/" class="section-view-all">Browse All Guides &rarr;</a>
       </div>
 
       <div class="editorial-cards-grid">
-        {gridArticles.map(art => {
+        {gridArticles.slice(0, 6).map(art => {
           const artAuthor = authors.find(a => a.slug === art.author) || authors[0];
           const artCat = categories.find(c => c.slug === art.category) || { name: art.category, slug: art.category };
           return (
@@ -252,7 +252,7 @@ const authors = siteData.authors;
 
                 {art.keyTakeaways && art.keyTakeaways.length > 0 && (
                   <div class="card-highlights-preview">
-                    <span class="highlight-bullet">Master Formula:</span>
+                    <span class="highlight-bullet">Key Takeaway:</span>
                     <p class="highlight-snippet">{art.keyTakeaways[0]}</p>
                   </div>
                 )}
@@ -284,7 +284,7 @@ const authors = siteData.authors;
     </div>
   </section>
 
-  <!-- 4. Master Craftsman Editorial Standards Block -->
+  <!-- 4. Craft Standards Block -->
   <section class="editorial-standards-banner">
     <div class="container">
       <div class="standards-card">
@@ -296,9 +296,9 @@ const authors = siteData.authors;
           </div>
           <div class="standards-text">
             <span class="standards-kicker">The Atrium Livings Standard</span>
-            <h2 class="standards-title">Field-Tested, Human-Crafted Editorial Journalism</h2>
+            <h2 class="standards-title">Practical, Field-Tested Editorial Standards</h2>
             <p class="standards-sub">
-              We never publish automated AI fluff or vague decorating advice. Every guide is developed with master craftsman precision: verified perimeter clearances, Kelvin color temperature balancing, and tactile material integrity.
+              Every guide is grounded in practical interior design reality: verified room clearances, thoughtful lighting layering, and honest natural materials that last.
             </p>
           </div>
         </div>
@@ -306,23 +306,23 @@ const authors = siteData.authors;
         <div class="standards-pillars-grid">
           <div class="pillar-item">
             <div class="pillar-number">01</div>
-            <h3 class="pillar-title">36-Inch Walkway Standard</h3>
-            <p class="pillar-desc">Rigorous spatial clearances tested so living spaces remain open, uncluttered, and comfortable.</p>
+            <h3 class="pillar-title">Comfortable Clearances</h3>
+            <p class="pillar-desc">Tested walkway standards and furniture clearances so living areas remain open and easy to navigate.</p>
           </div>
           <div class="pillar-item">
             <div class="pillar-number">02</div>
-            <h3 class="pillar-title">True Kelvin Lighting Formulas</h3>
-            <p class="pillar-desc">Precise separation between 2700K evening ambient light and 5500K natural daylight to prevent color pollution.</p>
+            <h3 class="pillar-title">Balanced Illumination</h3>
+            <p class="pillar-desc">Careful color temperature pairings between warm ambient evening lights and functional daytime task glow.</p>
           </div>
           <div class="pillar-item">
             <div class="pillar-number">03</div>
-            <h3 class="pillar-title">Structural Foundation Stability</h3>
-            <p class="pillar-desc">Heavyweight platform specifications, longitudinal center rails, and triple vertical support standards.</p>
+            <h3 class="pillar-title">Durable Construction</h3>
+            <p class="pillar-desc">Substantial joinery specifications, solid structural framing, and reliable hardware recommendations.</p>
           </div>
           <div class="pillar-item">
             <div class="pillar-number">04</div>
-            <h3 class="pillar-title">100% Human Mastercraft</h3>
-            <p class="pillar-desc">Written by senior interior stylists and makers with zero automated filler and zero marketing hype.</p>
+            <h3 class="pillar-title">Crafted Editorial Voice</h3>
+            <p class="pillar-desc">Developed by experienced interior stylists and makers with actionable advice and zero sponsored fluff.</p>
           </div>
         </div>
 
@@ -374,17 +374,17 @@ const authors = siteData.authors;
     <div class="container">
       <div class="stream-layout-grid">
         
-        <!-- Main Column: All Published Masterclasses -->
+        <!-- Main Column: Recent Editorial Guides -->
         <div class="stream-main-col">
           <div class="section-title-bar">
             <div class="title-bar-left">
               <span class="section-eyebrow">Reading Room</span>
-              <h2 class="section-heading">All Published Guides & Articles</h2>
+              <h2 class="section-heading">Recent Interior Guides & Articles</h2>
             </div>
           </div>
 
           <div class="stream-articles-feed">
-            {sortedArticles.map(art => {
+            {sortedArticles.slice(0, 18).map(art => {
               const artAuthor = authors.find(a => a.slug === art.author) || authors[0];
               const artCat = categories.find(c => c.slug === art.category) || { name: art.category, slug: art.category };
               return (
